@@ -2,7 +2,7 @@ import BookCard from './BookCard';
 import Shelf from './Shelf';
 
 // R4. 부모가 분류한 책 배열을 받아 목록을 표시합니다.
-export default function GenreSection({ label, books }) {
+export default function GenreSection({ label, books, onToggleRead }) {
   return (
     <Shelf title={`${label} (${books.length})`}>
       {books.length === 0 ? (
@@ -20,6 +20,7 @@ export default function GenreSection({ label, books }) {
               rating={book.rating}
               isRead={book.isRead}
               isBest={book.isBest}
+              onToggleRead={() => onToggleRead(book.id)}
             />
           ))}
         </div>

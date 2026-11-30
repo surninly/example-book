@@ -7,6 +7,7 @@ export default function BookCard({
   rating = 0,
   isRead = false,
   isBest = false,
+  onToggleRead,
 }) {
   // style 객체를 JSX의 style 속성에 전달합니다.
   const ratingStyle = { color: '#ff9800', letterSpacing: '2px' };
@@ -31,9 +32,15 @@ export default function BookCard({
         {'★'.repeat(rating) + '☆'.repeat(5 - rating)}
       </p>
       <div className="book-footer">
-        <span className="book-status">
+        <button
+          className={isRead ? 'book-status is-read' : 'book-status'}
+          type="button"
+          onClick={onToggleRead}
+          aria-pressed={isRead}
+          aria-label={`${title}: ${isRead ? '읽는 중으로 변경' : '다 읽음으로 변경'}`}
+        >
           {isRead ? '✅ 다 읽음' : '📖 읽는 중'}
-        </span>
+        </button>
         <span className="book-pages">{pages}쪽</span>
       </div>
     </article>
