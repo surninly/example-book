@@ -12,7 +12,7 @@ const genres = [
 
 const genreTabs = [{ key: 'all', label: '전체' }, ...genres];
 
-export default function Bookshelf({ books: initialBooks }) {
+export default function Bookshelf({ books: initialBooks, renderBook, renderShelf }) {
   // W1-1. page.js가 전달한 책을 클라이언트 상태로 관리합니다.
   const [books, setBooks] = useState(initialBooks);
   const [search, setSearch] = useState('');
@@ -111,6 +111,8 @@ export default function Bookshelf({ books: initialBooks }) {
               label={genre.label}
               books={filteredBooks.filter((book) => book.genre === genre.key)}
               onToggleRead={toggleRead}
+              renderBook={renderBook}
+              renderShelf={renderShelf}
             />
           ))
         )}
